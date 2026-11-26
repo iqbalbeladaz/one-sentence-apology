@@ -35,6 +35,10 @@ def entry_text() -> str:
         raise ValueError("entry must be one clean, non-empty line")
     if ENTRY.count(".") != 1 or not ENTRY.endswith("."):
         raise ValueError("entry must be exactly one sentence")
+    # No other sentence terminator may hide before the final period:
+    # a "?" or "!" mid-line would make it two sentences wearing one.
+    if any(p in ENTRY[:-1] for p in ".?!"):
+        raise ValueError("entry must be exactly one sentence")
     return ENTRY
 
 
